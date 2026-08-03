@@ -48,7 +48,7 @@ function MovingBars({ parameters }: { parameters: any }) {
   const [ref, dms] = useChartDimensions(chartSettings);
   const hasVideo = parameters.videoFile && parameters.videoFile.trim() !== "";
   const videoUrl = hasVideo
-    ? `/motionStudy/assets/videos/${parameters.videoFile}`
+    ? `/motionVisStudy/motionStudy/assets/videos/${parameters.videoFile}`
     : undefined;
   const videoRef = useRef<HTMLVideoElement>(null);
   const [frames, setFrames] = useState<Frame[]>([]);
