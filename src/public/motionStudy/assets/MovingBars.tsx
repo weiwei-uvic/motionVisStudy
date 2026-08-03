@@ -73,8 +73,8 @@ function MovingBars({ parameters }: { parameters: any }) {
   // Load trajectory
   // ----------------------------
   useEffect(() => {
-    //const url = `/motionStudy/assets/trajectories/${parameters.trajectoryFile}`;
-    const url = `/motionVisStudy/public/motionStudy/assets/trajectories/${parameters.trajectoryFile}`;
+    //const url = `/motionVisStudy/public/motionStudy/assets/trajectories/${parameters.trajectoryFile}`;
+    const url = `/motionVisStudy/motionStudy/assets/trajectories/${parameters.trajectoryFile}`;
     console.log(url)
     fetch(url)
       .then((response) => response.json())
