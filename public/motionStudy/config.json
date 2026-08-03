@@ -23,7 +23,7 @@
     "withSidebar": true
   },
   "baseComponents": {
-      "barChart": {
+    "barChart": {
       "meta": {
         "difficulty": 5,
         "chart": "Bar"
@@ -74,10 +74,9 @@
       "nextButtonLocation": "sidebar",
       "instructionLocation": "sidebar"
     },
-
     "movingBars": {
       "description": "moving horizontal bars",
-      "instruction": "Please input your estimation of the length of the shorter bar as a percentage of longer bar",
+      "instruction": "Please input your estimation of the length of the shorter bar as a percentage of the longer bar",
       "type": "react-component",
       "path": "motionStudy/assets/MovingBars.tsx",
       "parameters":{
@@ -99,7 +98,7 @@
     },
     "movingDonuts": {
       "description": "moving horizontal bars",
-      "instruction": "Please input your estimation of the length of the shorter bar as a percentage of longer bar",
+      "instruction": "Please input your estimation of the length of the shorter bar as a percentage of the longer bar",
       "type": "react-component",
       "path": "motionStudy/assets/MovingDonuts.tsx",
       "parameters":{
@@ -156,69 +155,72 @@
       "path": "motionStudy/assets/cm-training.png",
       "response": []
     },
-    "barChart1": {
-      "baseComponent": "barChart",
-      "parameters": {
-        "selectedIndices": [
-          1,
-          4
-        ]
-      }
-    },
-    "basketBarT1":{
+    "basketBarC4":{
       "baseComponent": "movingBars",
       "parameters":{
-        "trajectoryFile": "frames_1.json",
-        "barLength": [0.58,0.72,0.5]
+        "trajectoryFile": "basketball/tracking_results_clip_4.json",
+        "barLength": [0.58,0.72],
+        "playerIds": [2,4]
       }
     },
-    "basketBarT2":{
+    "basketBarC2":{
       "baseComponent": "movingBars",
       "parameters":{
-        "trajectoryFile": "frames_3.json",
-        "barLength": [0.18,0.43,0.5]
+        "trajectoryFile": "basketball/tracking_results_clip_2.json",
+        "barLength": [0.58,0.72],
+        "playerIds": [39,5]
       }
     },
-    "basketBarT3":{
+    "tennisBarC1":{
       "baseComponent": "movingBars",
       "parameters":{
-        "trajectoryFile": "frames_5.json",
-        "barLength": [0.18,0.32,0.5]
+        "trajectoryFile": "tennis/tracking_results_clip_1.json",
+        "barLength": [0.58,0.72],
+        "playerIds": [1,2]
       }
     },
-    "basketBarT4":{
+    "tennisBarC2":{
       "baseComponent": "movingBars",
       "parameters":{
-        "trajectoryFile": "frames_7.json",
-        "barLength": [0.83,0.43,0.5]
+        "trajectoryFile": "tennis/tracking_results_clip_2.json",
+        "barLength": [0.58,0.72],
+        "playerIds": [1,2]
       }
     },
-    "basketDonutT1":{
-      "baseComponent": "movingDonuts",
+    "basketBarVideoC4":{
+      "baseComponent": "movingBars",
       "parameters":{
-        "trajectoryFile": "frames_2.json",
-        "barLength": [0.83,0.43,0.5]
+        "videoFile": "basketball/clip_4.mp4",
+        "trajectoryFile": "basketball/tracking_results_clip_4.json",
+        "barLength": [0.58,0.72],
+        "playerIds": [2, 4]
       }
     },
-    "basketDonutT2":{
-      "baseComponent": "movingDonuts",
+    "basketBarVideoC2":{
+      "baseComponent": "movingBars",
       "parameters":{
-        "trajectoryFile": "frames_4.json",
-        "barLength": [0.58,0.72,0.5]
+        "videoFile": "basketball/clip_2.mp4",
+        "trajectoryFile": "basketball/tracking_results_clip_2.json",
+        "barLength": [0.58,0.72],
+        "playerIds": [39, 5]
       }
     },
-    "basketDonutT3":{
-      "baseComponent": "movingDonuts",
+    "tennisBarVideoC1":{
+      "baseComponent": "movingBars",
       "parameters":{
-        "trajectoryFile": "frames_6.json",
-        "barLength": [0.18,0.43,0.5]
+        "videoFile": "tennis/clip_1.mp4",
+        "trajectoryFile": "tennis/tracking_results_clip_1.json",
+        "barLength": [0.58,0.72],
+        "playerIds": [1, 2]
       }
     },
-    "basketDonutT4":{
-      "baseComponent": "movingDonuts",
+    "tennisBarVideoC2":{
+      "baseComponent": "movingBars",
       "parameters":{
-        "trajectoryFile": "frames_8.json",
-        "barLength": [0.58,0.72,0.5]
+        "videoFile": "tennis/clip_2.mp4",
+        "trajectoryFile": "tennis/tracking_results_clip_2.json",
+        "barLength": [0.58,0.72],
+        "playerIds": [1, 2]
       }
     },
     "post-study-survey1": {
@@ -270,14 +272,32 @@
     "components": [
       "introduction",
       "consent",
-      "basketBarT1",
-      "basketBarT2",
-      "basketBarT3",
-      "basketBarT4",
-      "basketDonutT1",
-      "basketDonutT2",
-      "basketDonutT3",
-      "basketDonutT4",
+      {
+        "order": "latinSquare",
+        "components": 
+        [
+          {
+            "order": "fixed",
+            "components": 
+            [
+              "basketBarC2",
+              "basketBarC4",
+              "basketBarVideoC4",
+              "basketBarVideoC2"
+            ]
+          },
+          {
+            "order": "fixed",
+            "components": 
+            [
+              "tennisBarC1",
+              "tennisBarC2",
+              "tennisBarVideoC1",
+              "tennisBarVideoC2"
+            ]
+          }
+        ]
+      },
       "post-study-survey1"
     ]
   }
