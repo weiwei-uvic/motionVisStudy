@@ -95,28 +95,6 @@
           "min": 0
         }
       ]
-    },
-    "movingDonuts": {
-      "description": "moving horizontal bars",
-      "instruction": "Please input your estimation of the length of the shorter bar as a percentage of the longer bar",
-      "type": "react-component",
-      "path": "motionStudy/assets/MovingDonuts.tsx",
-      "parameters":{
-        "trajectoryFile": "test.json",
-        "playerIds": [2449, 201587,200768],
-        "barLength": [0.5,0.8,0.5]
-      },
-      "response": [
-        {
-          "id": "cm-response",
-          "prompt": "Answer:",
-          "location": "sidebar",
-          "type": "numerical",
-          "placeholder": "0-100",
-          "max": 100,
-          "min": 0
-        }
-      ]
     }
   },
   "components": {
