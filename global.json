@@ -1,5 +1,12 @@
 {
   "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v2.4.3/src/parser/GlobalConfigSchema.json",
-  "configsList": [],
-  "configs": {}
+  "configsList": [
+    "motionStudy"
+  ],
+  "configs": {  
+    "motionStudy": {
+	    "path": "motionStudy/config.json"
+    }
+  }
+
 }
